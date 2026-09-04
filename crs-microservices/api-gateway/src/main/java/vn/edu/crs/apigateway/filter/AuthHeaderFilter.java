@@ -17,7 +17,6 @@ import java.util.List;
 @Component
 public class AuthHeaderFilter implements GlobalFilter, Ordered {
 
-    // Cac duong dan KHONG can Header Authorization
     private static final List<String> OPEN_PATHS = List.of(
             "/api/auth/login",
             "/api/public/courses"
