@@ -5,6 +5,7 @@ import lombok.Data;
 
 @Data
 public class ApiKeyCreateRequestDTO {
+
     @NotBlank(message = "Ten doi tac khong duoc de trong")
     private String ownerName;
 

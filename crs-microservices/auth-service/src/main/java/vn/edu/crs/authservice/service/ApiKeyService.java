@@ -1,11 +1,11 @@
 package vn.edu.crs.authservice.service;
 
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 import vn.edu.crs.authservice.dto.ApiKeyCreateRequestDTO;
 import vn.edu.crs.authservice.dto.ApiKeyResponseDTO;
 import vn.edu.crs.authservice.entity.ApiKey;
 import vn.edu.crs.authservice.repository.ApiKeyRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
@@ -32,7 +32,8 @@ public class ApiKeyService {
         apiKey.setStatus(ACTIVE);
         apiKey.setCreatedAt(LocalDateTime.now());
         apiKey.setExpiresAt(
-                dto.getValidDays() != null ? LocalDateTime.now().plusDays(dto.getValidDays()) : null
+                dto.getValidDays() != null ?
+                        LocalDateTime.now().plusDays(dto.getValidDays()) : null
         );
         return toDTO(apiKeyRepository.save(apiKey));
     }

@@ -1,7 +1,5 @@
 package vn.edu.crs.apigateway.filter;
 
-import vn.edu.crs.apigateway.cache.ApiKeyValidationCache;
-import vn.edu.crs.apigateway.client.AuthServiceClient;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
@@ -11,6 +9,8 @@ import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
+import vn.edu.crs.apigateway.cache.ApiKeyValidationCache;
+import vn.edu.crs.apigateway.client.AuthServiceClient;
 
 @Component
 @RequiredArgsConstructor
@@ -18,6 +18,8 @@ public class ApiKeyFilter implements GlobalFilter, Ordered {
 
     private final AuthServiceClient authServiceClient;
     private final ApiKeyValidationCache cache;
+
+
 
     // Map tu path sang scope can co - mo rong o day khi them route doi tac moi
     private static final String PARTNER_PATH = "/api/public/courses";

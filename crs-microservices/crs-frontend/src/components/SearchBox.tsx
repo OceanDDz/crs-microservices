@@ -1,35 +1,38 @@
-import { useState, useEffect } from 'react'; 
+// path: crs-frontend/src/components/SearchBox.tsx
+// purpose: o nhap tim kiem mon hoc, co debounce de tranh goi API lien tuc khi go phim
 
-interface SearchBoxProps { 
-  onSearch: (keyword: string) => void; 
-  placeholder?: string; 
-} 
+import { useState, useEffect } from 'react';
 
-export default function SearchBox({ onSearch, placeholder }: SearchBoxProps) { 
-  const [inputValue, setInputValue] = useState(''); 
+interface SearchBoxProps {
+  onSearch: (keyword: string) => void;
+  placeholder?: string;
+}
 
-  useEffect(() => { 
-    const timer = setTimeout(() => { 
-      onSearch(inputValue.trim()); 
-    }, 400); 
-    
+export default function SearchBox({ onSearch, placeholder }: SearchBoxProps) {
+  const [inputValue, setInputValue] = useState('');
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      onSearch(inputValue.trim());
+    }, 400);
+
     return () => clearTimeout(timer); // huy timer cu moi lan inputValue thay doi
-  }, [inputValue, onSearch]); 
+  }, [inputValue, onSearch]);
 
-  return ( 
+  return (
     <input
       type="text"
       value={inputValue}
       onChange={(e) => setInputValue(e.target.value)}
       placeholder={placeholder ?? 'Tim kiem theo ten mon hoc...'}
-      style={{ 
-        width: '100%', 
-        maxWidth: 400, 
-        padding: '8px 12px', 
-        fontSize: 14, 
-        border: '1px solid #ccc', 
-        borderRadius: 6, 
+      style={{
+        width: '100%',
+        maxWidth: 400,
+        padding: '8px 12px',
+        fontSize: 14,
+        border: '1px solid #ccc',
+        borderRadius: 6,
       }}
     />
-  ); 
+  );
 }
